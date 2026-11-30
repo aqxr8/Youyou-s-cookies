@@ -69,7 +69,10 @@ html body header.site-header #theme-toggle{
 html body header.site-header .header-action-btn:hover,
 html body header.site-header #theme-toggle:hover{background:var(--pink)!important}
 html body header.site-header #user-icon-link{display:inline-flex;align-items:center}
-html body header.site-header #user-icon-wrapper{border:0!important;background:none!important;box-shadow:none!important;width:auto;height:auto}
+/* logged-in avatar: a fixed 36px circle, whatever size the photo really is */
+html body header.site-header #user-icon-wrapper{border:0!important;background:none!important;box-shadow:none!important;width:36px;height:36px;padding:0;border-radius:50%!important;overflow:hidden;flex:none}
+html body header.site-header #user-icon-wrapper img{width:36px!important;height:36px!important;max-width:none;object-fit:cover;border-radius:50%;display:block;outline:2px solid var(--pink-deep,#e6a39b);outline-offset:-2px}
+html body header.site-header #user-icon-wrapper:hover img{outline-color:var(--caramel,#c0716a)}
 
 /* language: three small text buttons, separated from the icons by a thin line */
 html body header.site-header .lang-switch{
