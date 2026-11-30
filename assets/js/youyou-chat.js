@@ -110,6 +110,7 @@
       body: JSON.stringify({ messages: history.slice(-10) })
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
+        if (x.j && x.j.debug && window.console) console.warn('Youyou debug:', x.j.debug); // only present while YOUYOU_DEBUG=1
         if (!x.ok || !x.j.reply) throw new Error((x.j && x.j.error) || 'fail');
         wait.className = 'yy-m yy-bot'; wait.textContent = x.j.reply;
         history.push({ role: 'assistant', content: x.j.reply }); save();

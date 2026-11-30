@@ -1,9 +1,24 @@
 // Vercel serverless function: Youyou, the shop's AI assistant.
-// Needs ANTHROPIC_API_KEY in Vercel > Settings > Environment Variables (then redeploy). Optional: YOUYOU_MODEL.
+// Works with a FREE provider (default: Groq) or a paid one. Choose with environment variables in Vercel, then redeploy:
+//   YOUYOU_PROVIDER = groq (default) | gemini | openrouter | cerebras | deepseek | anthropic
+//   <KEY>           = GROQ_API_KEY / GEMINI_API_KEY / OPENROUTER_API_KEY / CEREBRAS_API_KEY / DEEPSEEK_API_KEY / ANTHROPIC_API_KEY
+//                     (or just YOUYOU_API_KEY, which works for whichever provider you picked)
+//   YOUYOU_MODEL    = optional model name; REQUIRED for gemini, openrouter and cerebras (copy it from that provider's website)
+//   YOUYOU_DEBUG    = 1 while testing: the website's error reply then includes the real reason. Remove it afterwards.
 import { clientIp } from './_guard.js';
 import { KNOWLEDGE } from './_youyou-knowledge.js';
 
-const MODEL = process.env.YOUYOU_MODEL || 'claude-haiku-5-5';
+const PROVIDERS = {
+  groq:       { url: 'https://api.groq.com/openai/v1/chat/completions', key: 'GROQ_API_KEY', model: 'llama-3.3-70b-versatile' },
+  gemini:     { url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', key: 'GEMINI_API_KEY', model: '' },
+  openrouter: { url: 'https://openrouter.ai/api/v1/chat/completions', key: 'OPENROUTER_API_KEY', model: '' },
+  cerebras:   { url: 'https://api.cerebras.ai/v1/chat/completions', key: 'CEREBRAS_API_KEY', model: '' },
+  deepseek:   { url: 'https://api.deepseek.com/chat/completions', key: 'DEEPSEEK_API_KEY', model: 'deepseek-chat' },
+  anthropic:  { url: 'https://api.anthropic.com/v1/messages', key: 'ANTHROPIC_API_KEY', model: 'claude-haiku-5-5', native: true }
+};
+const PROVIDER = (process.env.YOUYOU_PROVIDER || 'groq').toLowerCase();
+const CFG = PROVIDERS[PROVIDER];
+const DEBUG = process.env.YOUYOU_DEBUG === '1';
 const hits = new Map(); // ip -> timestamps (best effort, in memory)
 
 const SYSTEM = `You are Youyou, the friendly assistant of Youyou's Cookies, a small online cookie bakery in Settat, Morocco.
@@ -21,16 +36,43 @@ RULES
 INFORMATION
 ${KNOWLEDGE}`;
 
+class ProviderError extends Error {}
+
+async function askModel(msgs) {
+  if (!CFG) throw new ProviderError(`Unknown YOUYOU_PROVIDER "${PROVIDER}". Use: ${Object.keys(PROVIDERS).join(', ')}`);
+  const key = process.env.YOUYOU_API_KEY || process.env[CFG.key];
+  if (!key) throw new ProviderError(`Missing API key: set ${CFG.key} (or YOUYOU_API_KEY) in Vercel, then redeploy`);
+  const model = process.env.YOUYOU_MODEL || CFG.model;
+  if (!model) throw new ProviderError(`Set YOUYOU_MODEL for provider "${PROVIDER}" (copy a model name from their website)`);
+
+  const headers = { 'content-type': 'application/json' };
+  let body;
+  if (CFG.native) { // Anthropic's own format
+    headers['x-api-key'] = key; headers['anthropic-version'] = '2023-06-01';
+    body = { model, max_tokens: 400, system: SYSTEM, messages: msgs };
+  } else {          // OpenAI-compatible format (Groq, Gemini, OpenRouter, Cerebras, DeepSeek)
+    headers.authorization = `Bearer ${key}`;
+    body = { model, max_tokens: 400, temperature: 0.4, messages: [{ role: 'system', content: SYSTEM }, ...msgs] };
+  }
+  const r = await fetch(CFG.url, { method: 'POST', headers, body: JSON.stringify(body) });
+  if (!r.ok) {
+    const txt = (await r.text().catch(() => '')).slice(0, 400);
+    throw new ProviderError(`${PROVIDER} returned ${r.status}: ${txt}`);
+  }
+  const j = await r.json();
+  let reply = CFG.native
+    ? (j.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('\n')
+    : (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
+  reply = String(reply).replace(/<think>[\s\S]*?<\/think>/g, '').trim(); // some reasoning models print their thoughts
+  if (!reply) throw new ProviderError(`${PROVIDER} returned an empty reply`);
+  return reply;
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
-  }
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) {
-    console.error('ANTHROPIC_API_KEY is not set in Vercel');
-    return res.status(500).json({ error: 'Not configured.' });
   }
 
   const ip = clientIp(req);
@@ -53,21 +95,11 @@ export default async function handler(req, res) {
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return res.status(400).json({ error: 'Empty message.' });
 
   try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODEL, max_tokens: 400, system: SYSTEM, messages: msgs })
-    });
-    if (!r.ok) {
-      console.error('Anthropic error', r.status, (await r.text().catch(() => '')).slice(0, 300));
-      return res.status(502).json({ error: 'Youyou is resting right now.' });
-    }
-    const j = await r.json();
-    const reply = (j.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
-    if (!reply) return res.status(502).json({ error: 'Empty reply.' });
-    return res.status(200).json({ reply });
+    return res.status(200).json({ reply: await askModel(msgs) });
   } catch (e) {
     console.error('Youyou error:', e && e.message);
-    return res.status(500).json({ error: 'Could not answer.' });
+    const out = { error: 'Youyou is resting right now.' };
+    if (DEBUG) out.debug = String((e && e.message) || e);
+    return res.status(e instanceof ProviderError ? 502 : 500).json(out);
   }
 }
