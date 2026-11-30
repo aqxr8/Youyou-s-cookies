@@ -34,9 +34,16 @@ service cloud.firestore {
         && menuMatches(items[i])
       );
     }
+    // A normal item (and a fixed-price box) must be sold at EXACTLY the stored price.
+    // A "percent" box costs (picked cookies) x percent, which depends on the cookies in it, so the database can only
+    // check that the price is inside the range the dashboard stored (minPrice..maxPrice, from the cheapest / dearest cookie).
     function menuMatches(it) {
       let m = get(/databases/$(database)/documents/menu_items/$(it.id)).data;
-      return m.available == true && m.price == it.price;
+      return m.available == true && (
+        m.get('pricing', 'fixed') == 'percent'
+          ? (it.price >= m.minPrice && it.price <= m.maxPrice)
+          : m.price == it.price
+      );
     }
     function menuLine(items, i) { return items.size() <= i ? 0 : items[i].price * items[i].quantity; }
     function menuSubtotal(items) {
@@ -154,7 +161,7 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
     function validMenuItem(d) {
-      return d.keys().hasOnly(['name','price','category','desc','image','badge','badgeStyle','available','sortOrder','updatedAt','nameFr','nameAr','descFr','descAr','tags'])
+      return d.keys().hasOnly(['name','price','category','desc','image','badge','badgeStyle','available','sortOrder','updatedAt','nameFr','nameAr','descFr','descAr','tags','boxSize','pricing','percent','minPrice','maxPrice'])
         && d.keys().hasAll(['name','price','category','available'])
         && d.name is string && d.name.size() >= 1 && d.name.size() <= 60
         && d.price is number && d.price > 0 && d.price <= 1000
@@ -168,6 +175,12 @@ service cloud.firestore {
         && (!('descAr' in d) || (d.descAr is string && d.descAr.size() <= 300))
         && (!('tags' in d) || (d.tags is list && d.tags.size() <= 8 && d.tags.join(',').size() <= 170))
         && (!('badgeStyle' in d) || d.badgeStyle in ['', 'box-badge'])
+        && (!('boxSize' in d) || (d.boxSize is int && d.boxSize >= 2 && d.boxSize <= 30))
+        && (!('pricing' in d) || d.pricing in ['fixed', 'percent'])
+        && (!('percent' in d) || (d.percent is number && d.percent >= 10 && d.percent <= 200))
+        && (!('minPrice' in d) || (d.minPrice is number && d.minPrice >= 0 && d.minPrice <= 100000))
+        && (!('maxPrice' in d) || (d.maxPrice is number && d.maxPrice >= 0 && d.maxPrice <= 100000))
+        && (!('pricing' in d) || d.pricing == 'fixed' || ('percent' in d && 'minPrice' in d && 'maxPrice' in d && d.minPrice <= d.maxPrice))
         && (!('sortOrder' in d) || d.sortOrder is number)
         && (!('image' in d) || (d.image is string && d.image.size() <= 200000
               && (d.image.matches('assets/images/[A-Za-z0-9._-]+')
@@ -177,11 +190,13 @@ service cloud.firestore {
     // Public page content (public read, admin-only write):
     //   privacy        = Privacy Policy text (dashboard > Privacy Policy tab)
     //   menu_features  = on/off switches for parts of the menu page (dashboard > Menu tab > Menu features)
+    //   announcement   = the moving line on the home page (dashboard > Announcement tab)
     match /site_content/{id} {
       allow read: if true;
       allow create, update: if isAdmin() && (
         (id == 'privacy' && validPrivacy(request.resource.data))
         || (id == 'menu_features' && validMenuFeatures(request.resource.data))
+        || (id == 'announcement' && validAnnouncement(request.resource.data))
       );
       allow delete: if false;
     }
@@ -192,6 +207,12 @@ service cloud.firestore {
         && (!('fr' in d) || (d.fr is string && d.fr.size() <= 30000))
         && (!('ar' in d) || (d.ar is string && d.ar.size() <= 30000))
         && d.version is string && d.version.size() <= 40;
+    }
+    function validAnnouncement(d) {
+      return d.keys().hasOnly(['enabled', 'items', 'speed', 'updatedAt'])
+        && d.enabled is bool
+        && d.items is list && d.items.size() <= 8 && d.items.join('|').size() <= 1100
+        && d.speed in ['slow', 'normal', 'fast'];
     }
     function validMenuFeatures(d) {
       return d.keys().hasOnly(['boxBuilder', 'filter', 'cardTags', 'miniBoxes', 'extras', 'sidebar', 'quiz', 'updatedAt'])
