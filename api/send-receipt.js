@@ -28,7 +28,7 @@ const TEXT = {
     order: 'Order', date: 'Date', item: 'Item', qty: 'Qty', price: 'Price',
     subtotal: 'Subtotal', promo: 'Promo code', delivery: 'Delivery', free: 'Free', total: 'Total to pay',
     address: 'Delivery address', phone: 'Phone',
-    pay: 'Payment: cash on delivery. Delivery every day between 15:00 and 20:00 (Morocco time).',
+    pay: 'Payment: cash on delivery. Delivery Tuesday to Sunday, 15:00 to 20:00 (Morocco time).',
     track: 'Track your order',
     help: 'Questions? Reply to this email or message us on Instagram @youyou_s_cookies.',
     bye: 'Made with love, Youyou\'s Cookies'
@@ -40,7 +40,7 @@ const TEXT = {
     order: 'Commande', date: 'Date', item: 'Article', qty: 'Qté', price: 'Prix',
     subtotal: 'Sous-total', promo: 'Code promo', delivery: 'Livraison', free: 'Gratuite', total: 'Total à payer',
     address: 'Adresse de livraison', phone: 'Téléphone',
-    pay: 'Paiement : à la livraison. Livraison tous les jours entre 15h00 et 20h00 (heure du Maroc).',
+    pay: 'Paiement : à la livraison. Livraison du mardi au dimanche, de 15h00 à 20h00 (heure du Maroc).',
     track: 'Suivre votre commande',
     help: 'Une question ? Répondez à cet e-mail ou écrivez-nous sur Instagram @youyou_s_cookies.',
     bye: 'Fait avec amour, Youyou\'s Cookies'
@@ -52,7 +52,7 @@ const TEXT = {
     order: 'الطلب', date: 'التاريخ', item: 'المنتج', qty: 'الكمية', price: 'السعر',
     subtotal: 'المجموع الفرعي', promo: 'رمز الخصم', delivery: 'التوصيل', free: 'مجاني', total: 'المبلغ المستحق',
     address: 'عنوان التوصيل', phone: 'الهاتف',
-    pay: 'الدفع: نقداً عند الاستلام. التوصيل كل يوم بين 15:00 و20:00 (بتوقيت المغرب).',
+    pay: 'الدفع: نقداً عند الاستلام. التوصيل من الثلاثاء إلى الأحد، من 15:00 إلى 20:00 (بتوقيت المغرب).',
     track: 'تتبّع طلبك',
     help: 'عندك سؤال؟ ردّ على هذا البريد أو راسلنا على إنستغرام @youyou_s_cookies.',
     bye: 'صُنع بحب، Youyou\'s Cookies'

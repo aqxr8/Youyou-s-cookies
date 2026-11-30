@@ -15,17 +15,17 @@
     en: { title: "Receipt", thanks: "Thank you for your order!", order: "Order", date: "Date", customer: "Customer",
       item: "Item", qty: "Qty", price: "Price", subtotal: "Subtotal", promo: "Promo code", delivery: "Delivery",
       free: "Free", total: "Total to pay", address: "Delivery address", phone: "Phone",
-      pay: "Payment: cash on delivery. Delivery every day between 15:00 and 20:00 (Morocco time).",
+      pay: "Payment: cash on delivery. Delivery Tuesday to Sunday, 15:00 to 20:00 (Morocco time).",
       bye: "Made with love" },
     fr: { title: "Reçu", thanks: "Merci pour votre commande !", order: "Commande", date: "Date", customer: "Client",
       item: "Article", qty: "Qté", price: "Prix", subtotal: "Sous-total", promo: "Code promo", delivery: "Livraison",
       free: "Gratuite", total: "Total à payer", address: "Adresse de livraison", phone: "Téléphone",
-      pay: "Paiement : à la livraison. Livraison tous les jours entre 15h00 et 20h00 (heure du Maroc).",
+      pay: "Paiement : à la livraison. Livraison du mardi au dimanche, de 15h00 à 20h00 (heure du Maroc).",
       bye: "Fait avec amour" },
     ar: { title: "إيصال", thanks: "شكراً على طلبك!", order: "الطلب", date: "التاريخ", customer: "الزبون",
       item: "المنتج", qty: "الكمية", price: "السعر", subtotal: "المجموع الفرعي", promo: "رمز الخصم", delivery: "التوصيل",
       free: "مجاني", total: "المبلغ المستحق", address: "عنوان التوصيل", phone: "الهاتف",
-      pay: "الدفع: نقداً عند الاستلام. التوصيل كل يوم بين 15:00 و20:00 (بتوقيت المغرب).",
+      pay: "الدفع: نقداً عند الاستلام. التوصيل من الثلاثاء إلى الأحد، من 15:00 إلى 20:00 (بتوقيت المغرب).",
       bye: "صُنع بحب" }
   };
 

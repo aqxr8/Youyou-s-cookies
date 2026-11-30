@@ -1,5 +1,5 @@
 // Everything Youyou knows about the business. Edit the text below when prices, hours or rules change,
-// then redeploy. Lines marked CONFIRM are places where the website contradicts itself: fix them.
+// then redeploy. Keep it in sync with the real website.
 export const KNOWLEDGE = `
 BUSINESS
 - Name: Youyou's Cookies ("Made With Love"). Founded and run by Aya.
@@ -14,18 +14,22 @@ MENU (prices in DH / MAD, may change)
 - Mix & Match flavours available. Chocolate sauce extra (milk or dark) available.
 - Menu page: /menu. The "Find Your Match" quiz on the site recommends a cookie.
 
-ORDERING
-- Customers browse the menu and build their cart/box on the website, and send the order through WhatsApp. They can also message on Instagram. (CONFIRM: exact ordering flow.)
-- No minimum order.
-- Payment: Cash on Delivery only. No online payment, no card.
-- After ordering, customers get an 8-letter tracking code and can track status at /track. Email receipts are sent too (they may land in spam).
-- Customers can create an account (sign up / login), see orders in their profile, and cancel an order from there. Promo codes exist: one use per account.
+ORDERING (the website is the MAIN and easiest way to order)
+- Customers order directly on the website, no account needed (guests can order). Steps:
+  1) Open the Menu page (/menu) and add cookies or boxes to the cart. There is also a box builder to make a custom box / mix & match flavours.
+  2) Open the cart, optionally enter a promo code, then press Checkout.
+  3) In the "Confirm Order" window, enter a phone number (WhatsApp) and the delivery address in Settat, then press Confirm Order.
+  4) The order is sent to the bakery right away and the customer gets an 8-letter tracking code. A receipt (PDF) is emailed: logged-in customers automatically, guests when they type their email. Emails can land in spam.
+- No minimum order. Payment: Cash on Delivery only (no online or card payment).
+- Tracking: Track page (/track) with the 8-letter code shows live status (in progress, delivered, cancelled).
+- Having an account is optional but handy: it saves phone and address, shows past orders in the profile page, and lets the customer cancel an order that is still in progress. Promo codes: one use per account.
+- WhatsApp +212 789 233 029 and Instagram @youyou_s_cookies are for questions, special requests or problems. Do NOT tell customers to send their order by WhatsApp or Instagram; tell them to order on the website. Only if the website does not work for them, they can message the bakery.
 
 DELIVERY
 - Delivery only inside Settat for now. Nationwide shipping is planned but not available yet.
-- Delivery hours: every day 15:00-20:00 (Morocco time). Orders placed before 15:00 can be delivered the same day.
-- Delivery fee: CONFIRM (the site says both "free" and "small fee"). Until confirmed, say: "Delivery inside Settat; for the exact fee please confirm on WhatsApp."
-- Baking and customer support hours: Wednesday to Sunday, 11:00-19:00. Closed Monday and Tuesday.
+- Delivery fee: 15 DH, and FREE when the cookies total 100 DH or more (before the fee).
+- We work Tuesday to Sunday, 15:00-20:00 (Morocco time): baking, deliveries and customer support all run in these hours. We are CLOSED on Mondays (no deliveries).
+- On working days, orders placed before 15:00 can be delivered the same day.
 
 PAGES
 - Home /, Menu /menu, Reviews /reviews, Contact & Shipping /contact, Track order /track, Profile /profile, Login /login, Sign up /signup, Privacy & Terms /privacy.

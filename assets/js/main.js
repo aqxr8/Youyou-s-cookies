@@ -3,24 +3,27 @@
    Header / Navigation / Theme / Status Pill / Mobile Drawer
    ========================================================= */
 
-// Delivery window in Morocco time (24h). All week from 15:00 to 20:00.
-window.YOUYOU_HOURS = { open: 15, close: 20 };
+// Working hours in Morocco time (24h): Tuesday to Sunday, 15:00 to 20:00. Closed on Mondays.
+// closedDays uses JavaScript day numbers: 0 = Sunday, 1 = Monday ... 6 = Saturday.
+window.YOUYOU_HOURS = { open: 15, close: 20, closedDays: [1] };
 
 // Current time in Morocco, independent of visitor device timezone.
 window.getMoroccoTime = function () {
   try {
     const parts = new Intl.DateTimeFormat("en-GB", {
       timeZone: "Africa/Casablanca",
+      weekday: "short",
       hour: "2-digit",
       minute: "2-digit",
       hour12: false
     }).formatToParts(new Date());
     const hour = parseInt(parts.find((p) => p.type === "hour").value, 10) % 24;
     const minute = parseInt(parts.find((p) => p.type === "minute").value, 10);
-    return { hour, minute };
+    const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.find((p) => p.type === "weekday").value);
+    return { hour, minute, day: day < 0 ? new Date().getDay() : day };
   } catch (e) {
     const d = new Date();
-    return { hour: d.getHours(), minute: d.getMinutes() };
+    return { hour: d.getHours(), minute: d.getMinutes(), day: d.getDay() };
   }
 };
 
@@ -144,12 +147,26 @@ function initOpenStatus() {
   if (!pill) return;
   const text = pill.querySelector(".status-text");
 
-  const { open: openH, close: closeH } = window.YOUYOU_HOURS;
-  const { hour, minute } = window.getMoroccoTime();
+  const { open: openH, close: closeH, closedDays = [] } = window.YOUYOU_HOURS;
+  const { hour, minute, day } = window.getMoroccoTime();
   const mins = hour * 60 + minute;
-  const isOpen = mins >= openH * 60 && mins < closeH * 60;
+  const closedToday = closedDays.indexOf(day) !== -1;
+  const isOpen = !closedToday && mins >= openH * 60 && mins < closeH * 60;
 
   const fmt = (h) => (h % 12 || 12) + ":00 " + (h < 12 ? "AM" : "PM");
+  const names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+  // When do we open next? (today if it is still before opening time, otherwise the next working day)
+  let when = "";
+  if (!isOpen) {
+    if (!closedToday && mins < openH * 60) when = "today";
+    else {
+      for (let i = 1; i <= 7; i++) {
+        const d = (day + i) % 7;
+        if (closedDays.indexOf(d) === -1) { when = i === 1 ? "tomorrow" : names[d]; break; }
+      }
+    }
+  }
 
   pill.classList.toggle("is-open", isOpen);
   if (text) text.textContent = isOpen ? "Taking Orders" : "Closed";
@@ -159,7 +176,7 @@ function initOpenStatus() {
   );
   pill.title = isOpen
     ? "Open until " + fmt(closeH) + " (Morocco time)"
-    : "Opens at " + fmt(openH) + " (Morocco time)";
+    : (closedToday ? "Closed on " + names[day] + "s. " : "") + "Opens " + when + " at " + fmt(openH) + " (Morocco time)";
 }
 
 function initFaq() {
