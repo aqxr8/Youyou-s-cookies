@@ -9,7 +9,7 @@ BUSINESS
 - Aya posts the #CookieOfTheDay on Instagram every morning. Seasonal flavors rotate monthly.
 
 MENU (prices in DH / MAD, may change)
-- Classic Cookie 7 | Extra Chocolate 10 | Oreo 12 | Red Velvet 12 | Kinder 13 | Lotus 15
+- Classic Cookie 7 | Extra Chocolate 10 | Oreo 12 | Red Velvet 12 | Kinder 13 | Lotus 15 |Classic Brownie 10 |Nutella Cookie 16 | Ferrero Rocher Cookie 18
 - Mini Cookies Box: 10 pieces 15 DH | 15 pieces 20 DH (best choice) | 20 pieces 27 DH | 30 pieces 40 DH
 - Mix & Match flavours available. Chocolate sauce extra (milk or dark) available.
 - Menu page: /menu. The "Find Your Match" quiz on the site recommends a cookie.
