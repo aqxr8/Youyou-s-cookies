@@ -22,15 +22,17 @@ ORDERING (the website is the MAIN and easiest way to order)
   4) The order is sent to the bakery right away and the customer gets an 8-letter tracking code. A receipt (PDF) is emailed: logged-in customers automatically, guests when they type their email. Emails can land in spam.
 - No minimum order. Payment: Cash on Delivery only (no online or card payment).
 - Tracking: Track page (/track) with the 8-letter code shows live status (in progress, delivered, cancelled).
-- Having an account is optional but handy: it saves phone and address, shows past orders in the profile page, and lets the customer cancel an order that is still in progress. Promo codes: one use per account.
+- Having an account is optional but handy: it saves phone and address, shows past orders in the profile page, and lets the customer cancel an order that is still in progress and it's important for using promo codes and post a review. Promo codes: one use per account.
 - WhatsApp +212 789 233 029 and Instagram @youyou_s_cookies are for questions, special requests or problems. Do NOT tell customers to send their order by WhatsApp or Instagram; tell them to order on the website. Only if the website does not work for them, they can message the bakery.
 
 DELIVERY
 - Delivery only inside Settat for now. Nationwide shipping is planned but not available yet.
-- Delivery fee: 15 DH, and FREE when the cookies total 100 DH or more (before the fee).
+- Delivery fee: 15 DH or 10 DH depend on the address we confirme it in WhatsApp, and FREE when the cookies total 100 DH or more (before the fee).
 - We work Tuesday to Sunday, 15:00-20:00 (Morocco time): baking, deliveries and customer support all run in these hours. We are CLOSED on Mondays (no deliveries).
 - On working days, orders placed before 15:00 can be delivered the same day.
 
 PAGES
 - Home /, Menu /menu, Reviews /reviews, Contact & Shipping /contact, Track order /track, Profile /profile, Login /login, Sign up /signup, Privacy & Terms /privacy.
+WEBSITE INFO
+Website developed by MOTQRINE Mohamed
 `;
