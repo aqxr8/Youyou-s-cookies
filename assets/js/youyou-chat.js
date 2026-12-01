@@ -5,17 +5,17 @@
 
   var KEY = 'youyou_chat_v1', SEEN = 'youyou_chat_seen', history = [], busy = false;
   var T = {
-    en: { title: 'Youyou', sub: 'Ask me about our cookies', ph: 'Type your question…', send: 'Send',
+    en: { title: 'Youyou', sub: 'Your AI cookie assistant', note: 'Youyou is an AI and can make mistakes. Ready to order?', noteLink: 'Open the menu 🍪', ph: 'Type your question…', send: 'Send',
       hi: "Hi! I'm Youyou 🍪 Ask me anything about our cookies, delivery or how to order.",
       tease: 'Hi! Need help picking a cookie? 🍪',
       err: "Sorry, I can't answer right now. Please message us on WhatsApp: +212 789 233 029.",
       chips: ['What flavors do you have?', 'How does delivery work?', 'How do I order?'] },
-    fr: { title: 'Youyou', sub: 'Posez-moi vos questions', ph: 'Votre question…', send: 'Envoyer',
+    fr: { title: 'Youyou', sub: 'Votre assistant cookie IA', note: 'Youyou est une IA et peut se tromper. Prêt à commander ?', noteLink: 'Voir le menu 🍪', ph: 'Votre question…', send: 'Envoyer',
       hi: "Salut ! Je suis Youyou 🍪 Posez-moi vos questions sur nos cookies, la livraison ou la commande.",
       tease: 'Salut ! Besoin d’aide pour choisir un cookie ? 🍪',
       err: "Désolé, je ne peux pas répondre maintenant. Écrivez-nous sur WhatsApp : +212 789 233 029.",
       chips: ['Quelles saveurs ?', 'Comment marche la livraison ?', 'Comment commander ?'] },
-    ar: { title: 'يويو', sub: 'اسألني عن الكوكيز', ph: 'اكتب سؤالك…', send: 'إرسال',
+    ar: { title: 'يويو', sub: 'مساعدك الذكي للكوكيز', note: 'يويو ذكاء اصطناعي وقد يخطئ. جاهز للطلب؟', noteLink: 'افتح القائمة 🍪', ph: 'اكتب سؤالك…', send: 'إرسال',
       hi: 'مرحبا! أنا يويو 🍪 اسألني عن الكوكيز أو التوصيل أو طريقة الطلب.',
       tease: 'مرحبا! تحتاج مساعدة لاختيار كوكي؟ 🍪',
       err: 'عذراً، لا أستطيع الرد الآن. راسلونا على واتساب: 212789233029+',
@@ -65,27 +65,35 @@
   if (rtl) box.setAttribute('dir', 'rtl');
   var head = el('div', { class: 'yy-head' });
   var av = el('span', { class: 'yy-av' }); av.innerHTML = COOKIE;
-  var name = el('b', {}, t.title), sub = el('small', {}, t.sub);
-  name.appendChild(sub);
-  var close = el('button', { type: 'button', 'aria-label': 'Close' }, '×');
-  head.appendChild(av); head.appendChild(name); head.appendChild(close);
+  var ttl = el('div', { class: 'yy-title' }), nm = el('b');
+  if (t.title === 'Youyou') { nm.appendChild(document.createTextNode('You')); nm.appendChild(el('i', {}, 'you')); }
+  else nm.appendChild(document.createTextNode(t.title));
+  nm.appendChild(el('em', { class: 'yy-tag' }, 'AI'));
+  ttl.appendChild(nm); ttl.appendChild(el('small', {}, t.sub));
+  var close = el('button', { type: 'button', class: 'yy-close', 'aria-label': 'Close' }, '×');
+  head.appendChild(av); head.appendChild(ttl); head.appendChild(close);
   var msgs = el('div', { id: 'yy-msgs', 'aria-live': 'polite' });
   var chips = el('div', { id: 'yy-chips' });
   var form = el('form', { id: 'yy-form' });
-  var input = el('input', { id: 'yy-input', type: 'text', maxlength: '500', placeholder: t.ph, autocomplete: 'off' });
-  var send = el('button', { id: 'yy-send', type: 'submit' }, t.send);
+  var input = el('input', { id: 'yy-input', type: 'text', maxlength: '500', placeholder: t.ph, autocomplete: 'off', 'aria-label': t.ph });
+  var send = el('button', { id: 'yy-send', type: 'submit', 'aria-label': t.send });
+  send.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   form.appendChild(input); form.appendChild(send);
-  box.appendChild(head); box.appendChild(msgs); box.appendChild(chips); box.appendChild(form);
+  var note = el('div', { class: 'yy-note' }); note.appendChild(document.createTextNode(t.note + ' ')); note.appendChild(el('a', { href: '/menu' }, t.noteLink));
+  box.appendChild(head); box.appendChild(msgs); box.appendChild(chips); box.appendChild(form); box.appendChild(note);
 
+  // one chat row: bot messages get the little cookie avatar
   function add(role, text, cls) {
-    var m = el('div', { class: 'yy-m ' + (role === 'user' ? 'yy-me' : 'yy-bot') + (cls ? ' ' + cls : '') });
-    m.textContent = text; // textContent only: replies are never treated as HTML
-    msgs.appendChild(m); msgs.scrollTop = msgs.scrollHeight; return m;
+    var row = el('div', { class: 'yy-row ' + (role === 'user' ? 'me' : 'bot') });
+    if (role !== 'user') { var mini = el('span', { class: 'yy-mini' }); mini.innerHTML = COOKIE; row.appendChild(mini); }
+    var m = el('div', { class: 'yy-b' + (cls ? ' ' + cls : '') });
+    if (text) m.textContent = text; // textContent only: replies are never treated as HTML
+    row.appendChild(m); msgs.appendChild(row); msgs.scrollTop = msgs.scrollHeight; return m;
   }
   function addTyping() {
-    var m = el('div', { class: 'yy-m yy-bot yy-typing', 'aria-label': '…' });
+    var m = add('assistant', '', 'yy-typing'); m.setAttribute('aria-label', '…');
     for (var i = 0; i < 3; i++) m.appendChild(el('i'));
-    msgs.appendChild(m); msgs.scrollTop = msgs.scrollHeight; return m;
+    return m;
   }
   function render() {
     msgs.textContent = '';
@@ -112,11 +120,11 @@
       .then(function (x) {
         if (x.j && x.j.debug && window.console) console.warn('Youyou debug:', x.j.debug); // only present while YOUYOU_DEBUG=1
         if (!x.ok || !x.j.reply) throw new Error((x.j && x.j.error) || 'fail');
-        wait.className = 'yy-m yy-bot'; wait.textContent = x.j.reply;
+        wait.className = 'yy-b'; wait.textContent = x.j.reply;
         history.push({ role: 'assistant', content: x.j.reply }); save();
       })
       .catch(function () {
-        wait.className = 'yy-m yy-bot'; wait.textContent = t.err;
+        wait.className = 'yy-b'; wait.textContent = t.err;
         history.pop(); // drop the unanswered question so the next turn stays valid
       })
       .then(function () { busy = false; send.disabled = false; msgs.scrollTop = msgs.scrollHeight; input.focus(); });
