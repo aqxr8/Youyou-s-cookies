@@ -10,6 +10,7 @@ window.YY_I18N_ROWS.push(
 ["Sweet Selection","Sélection gourmande","تشكيلة حلوة"],
 ["Thick, gooey, and baked fresh daily. Pre-orders are highly recommended.","Épais, fondants et cuits frais chaque jour. La précommande est vivement conseillée.","سميكة وطرية وتُخبز طازجة يومياً. نوصي بشدة بالطلب المسبق."],
 ["Our Cookies","Nos cookies","كوكيزنا"],
+["Brownies","Brownies","براوني"],
 ["Signature Thick Cookies","Cookies épais signature","الكوكيز السميكة المميزة"],
 ["Classic Cookie","Cookie classique","كوكيز كلاسيك"],
 ["Add to Box","Ajouter à la box","أضف إلى الصندوق"],

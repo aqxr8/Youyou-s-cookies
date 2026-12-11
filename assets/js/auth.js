@@ -2117,7 +2117,7 @@ function initAdminDashboard(db) {
       const img = menuImgOk(m.image) ? m.image : "";
       return `<div class="admin-promo-item${m.available === false ? " disabled" : ""}" data-menu-row="${esc(id)}" style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
         ${img ? `<img src="${esc(img)}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px;">` : ""}
-        <div style="flex:1; min-width:160px;"><strong>${esc(m.name)}</strong> <span style="opacity:.75;">· ${esc(m.price)} DH · ${m.category === "boxes" ? "box" : "cookie"}${m.badge ? " · " + esc(m.badge) : ""}</span>
+        <div style="flex:1; min-width:160px;"><strong>${esc(m.name)}</strong> <span style="opacity:.75;">· ${esc(m.price)} DH · ${m.category === "boxes" ? "box" : m.category === "brownies" ? "brownie" : "cookie"}${m.badge ? " · " + esc(m.badge) : ""}</span>
           <div style="font-size:.85rem; opacity:.7;">${esc(m.desc || "")}</div>
           ${menuHasTags(m) ? `<div class="admin-tags">${m.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}</div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -2574,7 +2574,7 @@ function initAdminDashboard(db) {
         const newImg = pv.style.display !== "none" && /^data:image\//.test(pv.getAttribute("src") || "") ? pv.getAttribute("src") : "";
         const data = {
           name, price,
-          category: menuEl("menu-category").value === "boxes" ? "boxes" : "cookies",
+          category: ["boxes", "brownies"].includes(menuEl("menu-category").value) ? menuEl("menu-category").value : "cookies",
           desc: menuEl("menu-desc").value.trim().slice(0, 300),
           badge: menuEl("menu-badge").value.trim().slice(0, 30),
           nameFr: menuEl("menu-name-fr").value.trim().slice(0, 60),
@@ -2620,7 +2620,7 @@ function initAdminDashboard(db) {
             menuEl("menu-edit-id").value = id;
             menuEl("menu-name").value = m.name || "";
             menuEl("menu-price").value = m.price;
-            menuEl("menu-category").value = m.category === "boxes" ? "boxes" : "cookies";
+            menuEl("menu-category").value = ["boxes", "brownies"].includes(m.category) ? m.category : "cookies";
             menuEl("menu-desc").value = m.desc || "";
             menuEl("menu-badge").value = m.badge || "";
             menuEl("menu-name-fr").value = m.nameFr || "";
