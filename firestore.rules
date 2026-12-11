@@ -165,7 +165,7 @@ service cloud.firestore {
         && d.keys().hasAll(['name','price','category','available'])
         && d.name is string && d.name.size() >= 1 && d.name.size() <= 60
         && d.price is number && d.price > 0 && d.price <= 1000
-        && d.category in ['cookies', 'boxes']
+        && d.category in ['cookies', 'brownies', 'boxes']
         && d.available is bool
         && (!('desc' in d) || (d.desc is string && d.desc.size() <= 300))
         && (!('badge' in d) || (d.badge is string && d.badge.size() <= 30))
