@@ -1553,13 +1553,13 @@ function init3DHoverEffect() {
       const x = e.clientX - rect.left; 
       const y = e.clientY - rect.top;
       
-      const rotateX = ((y - (rect.height / 2)) / (rect.height / 2)) * -12;
-      const rotateY = ((x - (rect.width / 2)) / (rect.width / 2)) * 12;
+      const rotateX = ((y - (rect.height / 2)) / (rect.height / 2)) * -5;
+      const rotateY = ((x - (rect.width / 2)) / (rect.width / 2)) * 5;
       
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
       card.style.transition = 'none'; 
       card.style.zIndex = '10';
-      card.style.boxShadow = `0 25px 50px rgba(74, 55, 40, 0.25)`;
+      card.style.boxShadow = `0 28px 46px -20px rgba(120, 50, 45, 0.45)`;
     });
 
     card.addEventListener('mouseleave', () => {
