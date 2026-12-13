@@ -1,3 +1,9 @@
+## Calm redesign (less busy, still cute and premium)
+- Christmas theme retired: christmas.css / christmas.js are no longer loaded on any page (files kept in assets/ - re-add the two tags to bring it back).
+- New assets/css/refined.css (loaded after clean.css on every public page): logo palette (blush / cocoa / rose), no dashed frames, sentence-case titles, soft white cards, light blush page banners with scalloped edge, calm footer, quieter chat bubble.
+- assets/css/home.css rewritten: light split hero with one arch photo (the 3-photo carousel still works), calmer About / Popular cookies / CTA sections. Previous version kept as assets/css/home.old.css.
+- Menu cards: assets/css/menu-premium.css (see earlier notes).
+
 # v8.9.9 - FIX: menu photos with a transparent background (cut-out cookies) no longer turn black when uploaded from the dashboard Menu tab: transparent pictures are saved as WebP/PNG instead of JPEG. Re-upload the photo of any item that already has a black background (Menu tab > Edit > choose photo > Save item).
 
 # v8.9.8 - Christmas theme: now starts exactly 12 Nov 2026 at 00:30 (Morocco time) and runs to 31 Dec (23:59); pages already open switch on live at 00:30. Header logo becomes the Christmas badge (assets/images/logo-christmas.webp) while the theme is on; the default logos return afterwards. sw.js VERSION yy-v22.
