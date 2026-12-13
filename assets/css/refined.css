@@ -1,0 +1,170 @@
+/* =====================================================================
+   refined.css - calm, cute & premium layer for the whole site
+   Loads after theme.css / clean.css. Idea: less noise, same charm.
+     - one palette taken from the logo (blush, cocoa, rose)
+     - no dashed frames, no shouting capitals, no dark photo banners
+     - soft white cards, big breathing room, scalloped edges (echo of the logo badge)
+   To go back to the old look: remove the <link> to this file.
+   ===================================================================== */
+
+/* ---------- palette ---------- */
+:root{
+  --cream-light:#fffaf6;           /* page */
+  --cream:#fcf0ea;                 /* alternate sections */
+  --white:#ffffff;                 /* cards */
+  --pink:#f8dfd6;                  /* blush */
+  --pink-deep:#ebbfb2;             /* hairlines, rings */
+  --brown:#4a2417;                 /* cocoa text */
+  --brown-soft:#7d5648;            /* secondary text */
+  --caramel:#a9594b;               /* rose accent (buttons, links) */
+  --shadow:0 14px 32px -18px rgba(74,36,23,.35);
+  --radius:26px;
+  --footer-bg:#3b1f15;
+}
+[data-theme="dark"]{
+  --cream-light:#221310;
+  --cream:#2c1a15;
+  --white:#36221c;
+  --pink:#4a2e27;
+  --pink-deep:#6d453a;
+  --brown:#f8e6df;
+  --brown-soft:#d2ada1;
+  --caramel:#eba99b;
+  --shadow:0 14px 32px -18px rgba(0,0,0,.65);
+  --footer-bg:#190d0a;
+}
+body{background:var(--cream-light);color:var(--brown)}
+h1,h2,h3{letter-spacing:0}
+::selection{background:var(--pink-deep);color:var(--brown)}
+
+/* ---------- header + announcement ---------- */
+.site-header,.site-header.scrolled{
+  background:rgba(255,250,246,.88);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(235,191,178,.6);box-shadow:none;
+}
+[data-theme="dark"] .site-header,[data-theme="dark"] .site-header.scrolled{background:rgba(34,19,16,.9);border-bottom-color:rgba(109,69,58,.6)}
+.main-nav a{font-size:.95rem;font-weight:500}
+.main-nav a:hover,.main-nav a.active{background:var(--pink);color:var(--brown)}
+html body .ticker,html body .ticker.ticker-off{background:var(--pink);color:var(--brown-soft);border:0}
+html body .ticker .ticker-track{font-size:.78rem;letter-spacing:.08em;padding:7px 0}
+html body .ticker .ticker-track li::after{background:var(--caramel);opacity:.45}
+
+/* ---------- buttons: calm pills ---------- */
+.btn{font-weight:600;letter-spacing:.02em;box-shadow:none;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+.btn-primary,.btn-dark{background:var(--brown);color:var(--cream-light);border:2px solid var(--brown)}
+.btn-primary:hover,.btn-dark:hover{background:var(--caramel);border-color:var(--caramel);color:#fff;transform:translateY(-2px);box-shadow:0 12px 20px -12px var(--caramel)}
+.btn-outline{background:transparent;color:var(--brown);border:2px solid var(--pink-deep)}
+.btn-outline:hover{background:var(--pink);border-color:var(--pink-deep);color:var(--brown);transform:translateY(-2px)}
+
+/* ---------- section titles: sentence case, soft sparkle divider ---------- */
+.section{padding:96px 0}
+.section-head .en{font-family:var(--f-script);font-size:1.9rem;color:var(--caramel)}
+.section-head h2{font-size:clamp(2rem,3.8vw,2.8rem);letter-spacing:0;text-transform:none;font-weight:700;color:var(--brown)}
+.section-head .divider{width:170px}
+.section-head .divider::before{background:var(--pink-deep);height:2px;top:5px;opacity:.8;border-radius:2px}
+.section-head .divider::after{content:"\2726";font-size:.8rem;top:-2px;color:var(--caramel)}
+
+/* ---------- cards: white, soft, no dashes ---------- */
+.product-card,.new-menu-card,.menu-card,.info-card,.note-card,.stat-card,.quiz-card,.press-card{
+  background:var(--white);border:1px solid var(--pink);border-radius:var(--radius);box-shadow:0 12px 26px -20px rgba(74,36,23,.4)}
+.product-card:hover,.new-menu-card:hover{box-shadow:var(--shadow)}
+.product-card img,.card-img{outline:none}
+.product-card h3,.card-header h3{text-transform:none;letter-spacing:0}
+.product-card .tag,.card-img .badge{border-radius:999px;letter-spacing:.1em}
+
+/* ---------- inner-page banner (menu / contact / reviews): light blush, no dark photo ---------- */
+.hero.menu-hero{
+  background:
+    radial-gradient(rgba(74,36,23,.075) 1.4px,transparent 1.9px) 0 0/30px 30px,
+    linear-gradient(180deg,var(--cream) 0%,var(--pink) 100%)!important;
+  min-height:0!important;padding:78px 0 74px!important;position:relative;overflow:visible!important;
+}
+.hero.menu-hero::before{display:none!important}
+.hero.menu-hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:-21px;height:22px;z-index:3;pointer-events:none;
+  background:radial-gradient(circle at 20px 0,var(--pink) 20px,transparent 21px) 0 0/40px 22px repeat-x;
+}
+.hero.menu-hero .hero-inner{color:var(--brown)!important}
+.hero.menu-hero .hero-inner *{color:var(--brown)!important;text-shadow:none!important}
+.hero.menu-hero .hero-tag{background:var(--white)!important;color:var(--caramel)!important;border:0!important;
+  box-shadow:0 8px 16px -10px rgba(74,36,23,.4);letter-spacing:.18em;padding:7px 20px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero.menu-hero h1{font-family:var(--f-script)!important;font-weight:400;font-size:clamp(3.2rem,7.4vw,5.2rem)!important;line-height:1.05;margin:16px 0 6px}
+.hero.menu-hero .en{letter-spacing:.3em;font-size:.82rem;font-weight:700;color:var(--caramel)!important}
+.hero.menu-hero p:not(.en){color:var(--brown-soft)!important;font-size:1.05rem;line-height:1.7;letter-spacing:0;text-transform:none;max-width:520px;margin-left:auto;margin-right:auto}
+
+/* ---------- menu page side panels: soft white cards ---------- */
+.side-card{background:var(--white);color:var(--brown);border:1px solid var(--pink);border-radius:var(--radius);box-shadow:0 12px 26px -20px rgba(74,36,23,.4)}
+.side-card h3{color:var(--brown);text-transform:none;letter-spacing:0;font-size:1.3rem}
+.side-card li,.side-card a,.side-card span{color:var(--brown-soft)}
+.side-card .sub{color:var(--brown-soft)}
+.side-card li{border-bottom:1px dotted var(--pink-deep)}
+[data-theme="dark"] .side-card{background:var(--white);color:var(--brown)}
+[data-theme="dark"] .side-card li,[data-theme="dark"] .side-card a,[data-theme="dark"] .side-card span{color:var(--brown-soft)}
+.bb-banner{border:1px solid var(--pink-deep);background:linear-gradient(135deg,var(--cream),var(--pink));box-shadow:var(--shadow)}
+
+/* ---------- sign in / sign up ---------- */
+.login-wrapper{background:
+    radial-gradient(rgba(74,36,23,.07) 1.4px,transparent 1.9px) 0 0/30px 30px,
+    linear-gradient(180deg,var(--pink),var(--cream-light))!important}
+.auth-card,.auth-card.glass-card{background:var(--white)!important;border:1px solid var(--pink);border-radius:32px;box-shadow:0 30px 50px -30px rgba(74,36,23,.45)!important;
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.auth-card h2{font-family:var(--f-head)!important;color:var(--brown)!important;font-weight:700}
+.auth-subtitle{color:var(--brown-soft)!important}
+
+/* ---------- forms ---------- */
+input,textarea,select,.auth-input{border:1.5px solid var(--pink-deep)!important;background:var(--white)}
+input:focus,textarea:focus,select:focus{border-color:var(--caramel)!important;box-shadow:0 0 0 4px rgba(169,89,75,.12)}
+
+/* ---------- cart drawer ---------- */
+.cart-drawer{border-left:1px solid var(--pink);box-shadow:-24px 0 50px -34px rgba(74,36,23,.5)}
+
+/* ---------- footer: deep cocoa, scalloped top edge ---------- */
+.site-footer{background:var(--footer-bg)!important;margin-top:26px;border-top:0;position:relative}
+.site-footer::before{
+  content:"";position:absolute;left:0;right:0;top:-21px;height:22px;pointer-events:none;
+  background:radial-gradient(circle at 20px 22px,var(--footer-bg) 20px,transparent 21px) 0 0/40px 22px repeat-x;
+}
+.site-footer,.site-footer a,.site-footer li,.site-footer p,.footer-brand p,.footer-bottom,.footer-bottom a,.footer-brand .en{color:#f3d9d0!important}
+.site-footer b,.footer-brand b{color:#fff!important}
+.site-footer h3.footer-title{color:var(--pink-deep)!important;text-transform:none;letter-spacing:0;font-size:1.15rem}
+.site-footer a:hover{color:#fff!important}
+.footer-bottom{border-top:1px solid rgba(243,217,208,.14)}
+.footer-brand .en{letter-spacing:.3em;font-size:.76rem}
+
+/* ---------- misc calm-down ---------- */
+.status-pill{background:var(--white);border:1px solid var(--pink);box-shadow:none}
+.divider-heart,.sep-v2{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  .btn:hover,.product-card:hover{transform:none}
+}
+@media (max-width:700px){
+  .section{padding:68px 0}
+  .hero.menu-hero{padding:56px 0 56px!important}
+}
+
+/* footer: bold list lines stay normal text (only the brand name is script) */
+.site-footer li b{font-family:var(--f-body)!important;font-size:1rem!important;font-weight:700;color:#fff!important;letter-spacing:0}
+
+/* ---------- small polish ---------- */
+/* script kickers ("Order Info", "Delivery Zones"...) read better in Title Case than in swirly capitals */
+.section-head .en,.intro-v2 .intro-text .en{text-transform:capitalize}
+/* banner: let the text set the height */
+.hero.menu-hero .hero-inner{padding:0 20px!important;min-height:0!important;margin:0 auto}
+/* sign in / sign up / track: brand colours instead of black + ochre */
+.btn-auth{background:var(--brown);color:var(--cream-light);border-radius:999px}
+.btn-auth:hover{background:var(--caramel);color:#fff}
+.switch-mode{color:var(--brown-soft)}
+.switch-mode a{color:var(--caramel)}
+.divider-text{color:var(--brown-soft)}
+.divider-text::before,.divider-text::after{border-bottom-color:var(--pink-deep)}
+
+/* kickers: the HTML text is in capitals, script capitals are unreadable -> show them as "Order info" */
+.section-head .en,.intro-v2 .intro-text .en{display:block;text-transform:lowercase}
+.section-head .en::first-letter,.intro-v2 .intro-text .en::first-letter{text-transform:uppercase}
+
+/* chat bubble: no pulsing ring / red dot, just a friendly cookie */
+html #yy-chat-btn::before{display:none;animation:none}
+html #yy-chat-btn .yy-dot{width:12px;height:12px;background:var(--caramel);animation:none}
+html #yy-chat-btn .yy-cookie{animation-duration:14s}
