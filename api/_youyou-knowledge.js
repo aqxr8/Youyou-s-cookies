@@ -33,5 +33,6 @@ DELIVERY
 PAGES
 - Home /, Menu /menu, Reviews /reviews, Contact & Shipping /contact, Track order /track, Profile /profile, Login /login, Sign up /signup, Privacy & Terms /privacy.
 WEBSITE INFO
-Website developed by MOTQRINE Mohamed
+- Website URL : www.youyouscookies.vercel.app
+- Website developed by MOTQRINE Mohamed
 `;
