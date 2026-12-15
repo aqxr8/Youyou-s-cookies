@@ -93,3 +93,49 @@
 /* keep clear of the "Install app" bar on phones */
 @media(max-width:860px){body:has(#install-bar) #yy-chat-btn{bottom:92px}body:has(#install-bar) #yy-tease{bottom:166px}body:has(#install-bar) #yy-chat{bottom:164px;height:calc(100vh - 184px);height:calc(100dvh - 184px)}}
 @media (prefers-reduced-motion:reduce){#yy-chat-btn,#yy-chat-btn::before,#yy-chat-btn .yy-cookie,.yy-eye,.yy-dot,.yy-typing i,#yy-tease.show,#yy-chat.open{animation:none!important}}
+
+/* =====================================================================
+   Redesign: calm, cute & premium chat (matches the refreshed site)
+   ===================================================================== */
+#yy-chat{border:1px solid var(--pink-deep,#ebbfb2);border-radius:30px;
+  background-color:var(--cream-light,#fffaf6);
+  box-shadow:0 34px 70px -24px rgba(74,36,23,.45),0 0 0 6px rgba(255,255,255,.55)}
+[data-theme="dark"] #yy-chat{box-shadow:0 34px 70px -24px rgba(0,0,0,.7),0 0 0 6px rgba(255,255,255,.04)}
+#yy-chat .yy-head{padding:14px 18px;border-bottom:1px solid var(--pink,#f8dfd6);
+  background:linear-gradient(180deg,var(--white,#fff),var(--cream,#fcf0ea))}
+#yy-chat .yy-av{width:50px;height:50px;border:2px solid var(--pink-deep,#ebbfb2)}
+#yy-chat .yy-title b{font-family:var(--f-head,"Playfair Display",serif);font-size:23px;font-weight:700;letter-spacing:0}
+#yy-chat .yy-close{border:1.5px solid var(--pink-deep,#ebbfb2)}
+#yy-form{border-top:1px solid var(--pink,#f8dfd6)}
+#yy-chat #yy-input{border:1.5px solid var(--pink-deep,#ebbfb2)!important}
+#yy-chips button{border:1.5px solid var(--pink-deep,#ebbfb2)}
+
+/* messages */
+#yy-msgs{gap:14px;padding:20px 16px 10px}
+.yy-row{animation:yyIn .28s ease both}
+@keyframes yyIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.yy-b{white-space:normal;max-width:84%;font-size:15px;line-height:1.55;padding:12px 17px;border-radius:22px}
+#yy-chat .yy-row.bot .yy-b{background:var(--white,#fff);border:1px solid var(--pink,#f8dfd6);color:var(--brown,#4a2417);
+  border-bottom-left-radius:6px;box-shadow:0 8px 18px -14px rgba(74,36,23,.5)}
+#yy-chat[dir=rtl] .yy-row.bot .yy-b{border-bottom-left-radius:22px;border-bottom-right-radius:6px}
+#yy-chat .yy-row.me .yy-b{white-space:pre-wrap}
+
+/* what the AI writes: paragraphs, lists, bold, prices, links */
+.yy-b p{margin:0}
+.yy-b p + p,.yy-b p + ul,.yy-b p + ol,.yy-b ul + p,.yy-b ol + p,.yy-b ul + ul,.yy-b ol + ol{margin-top:.6em}
+.yy-b strong{font-weight:700;color:var(--brown,#4a2417)}
+.yy-b em{font-style:italic}
+.yy-b .yy-h{font-family:var(--f-head,"Playfair Display",serif);font-weight:700;font-size:1.08em}
+.yy-b ul,.yy-b ol{list-style:none;margin:.5em 0 .15em;padding:0;display:grid;gap:.4em}
+.yy-b li{position:relative;padding-inline-start:1.5em}
+.yy-b ul li::before{content:"\2726";position:absolute;inset-inline-start:.15em;top:.12em;font-size:.8em;line-height:1.6;color:var(--caramel,#a9594b)}
+.yy-b ol{counter-reset:yyn}
+.yy-b ol li{counter-increment:yyn}
+.yy-b ol li::before{content:counter(yyn);position:absolute;inset-inline-start:0;top:.18em;width:1.45em;height:1.45em;border-radius:50%;
+  display:grid;place-items:center;background:var(--pink,#f8dfd6);color:var(--caramel,#a9594b);font-size:.78em;font-weight:800}
+.yy-price{display:inline-block;padding:0 .6em;border-radius:99px;background:var(--pink,#f8dfd6);color:var(--brown,#4a2417);
+  font-weight:800;font-size:.94em;line-height:1.55;white-space:nowrap}
+.yy-link{color:var(--caramel,#a9594b);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;word-break:break-word}
+.yy-link:hover{color:var(--brown,#4a2417)}
+@media (prefers-reduced-motion:reduce){.yy-row{animation:none}}
+.yy-link[href^="https://wa.me"],.yy-link[href^="mailto:"]{white-space:nowrap}
