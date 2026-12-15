@@ -1,3 +1,15 @@
+## Chat: robust formatting + redesign
+- youyou-chat.js: new reply renderer (renderReply). Handles **bold**, *italic*, ***both***, "** spaced **", unclosed/odd stars, nested styles, - and 1. lists, headings, [links](/menu). Raw stars never show. Prices become chips; phone, email, @handles and /menu /track... become safe links. Never uses innerHTML.
+- youyou-chat.css: calmer window, white bubbles, sparkle bullets, numbered chips, price chips.
+
+## AI assistant: better knowledge
+- api/_youyou-knowledge.js rewritten (structured, exact prices incl. all cookies, brownies, bowls, mini boxes and build-your-own boxes, delivery/payment/account rules, what we do NOT offer, ready answers). Old file kept as _youyou-knowledge.old.js.
+- api/youyou.js: clearer HARD RULES + STYLE, bold allowed, temperature 0.2, reasoning_effort medium.
+- Redeploy for the AI to use it.
+
+## Chat: formatting
+- youyou-chat.js: the assistant's **bold**, *italic* and bullet lines now display as real formatting (safe, no HTML parsing). Raw stars never show.
+
 ## Calm redesign (less busy, still cute and premium)
 - Christmas theme retired: christmas.css / christmas.js are no longer loaded on any page (files kept in assets/ - re-add the two tags to bring it back).
 - New assets/css/refined.css (loaded after clean.css on every public page): logo palette (blush / cocoa / rose), no dashed frames, sentence-case titles, soft white cards, light blush page banners with scalloped edge, calm footer, quieter chat bubble.
